@@ -1,0 +1,17 @@
+{
+  "name": "@tensorscriptpp/wasm",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:ts": "tsc -p tsconfig.json",
+    "build:wasm": "emcmake cmake -S .. -B ../build/wasm-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DTENSORSCRIPTPP_BUILD_TESTS=OFF -DTENSORSCRIPTPP_BUILD_BENCH=OFF -DTENSORSCRIPTPP_BUILD_WASM=ON -DTENSORSCRIPTPP_EIGEN_SOURCE_DIR=${TENSORSCRIPTPP_EIGEN_SOURCE_DIR:-/home/marco/repos/eigen} && cmake --build ../build/wasm-release",
+    "bench": "node bench.mjs",
+    "bench:refresh": "npm run build:wasm && node bench.mjs",
+    "bench:ts": "node dist/bench.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

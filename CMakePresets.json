@@ -1,0 +1,84 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "native-debug",
+      "displayName": "Native Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/native-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "native-release",
+      "displayName": "Native Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/native-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "asan-ubsan",
+      "displayName": "ASan + UBSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/asan-ubsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "TENSORSCRIPTPP_BUILD_TESTS": "ON",
+        "TENSORSCRIPTPP_BUILD_BENCH": "OFF",
+        "TENSORSCRIPTPP_ENABLE_ASAN": "ON",
+        "TENSORSCRIPTPP_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "coverage",
+      "displayName": "Coverage",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/coverage",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "TENSORSCRIPTPP_BUILD_TESTS": "ON",
+        "TENSORSCRIPTPP_BUILD_BENCH": "OFF",
+        "TENSORSCRIPTPP_ENABLE_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "wasm-release",
+      "displayName": "WASM Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/wasm-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-native-debug",
+      "configurePreset": "native-debug"
+    },
+    {
+      "name": "build-native-release",
+      "configurePreset": "native-release"
+    },
+    {
+      "name": "build-asan-ubsan",
+      "configurePreset": "asan-ubsan"
+    },
+    {
+      "name": "build-coverage",
+      "configurePreset": "coverage"
+    },
+    {
+      "name": "build-wasm-release",
+      "configurePreset": "wasm-release"
+    }
+  ]
+}

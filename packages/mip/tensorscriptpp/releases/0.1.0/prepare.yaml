@@ -1,0 +1,24 @@
+name: tensorscriptpp
+description: "TensorScript++ BLAS/LAPACK WebAssembly package for Numbl"
+version: "0.1.0"
+dependencies: []
+homepage: ""
+repository: "https://github.com/REPLACE_ME/tensorscriptpp"
+license: "MIT"
+
+defaults:
+  release_number: 1
+  symbol_extensions: [".m", ".js"]
+  prepare:
+    clone_git:
+      url: "https://github.com/REPLACE_ME/tensorscriptpp.git"
+      destination: "tensorscriptpp_src"
+  addpaths:
+    - path: "tensorscriptpp_src/packages/mip/tensorscriptpp/releases/0.1.0/numbl"
+
+builds:
+  - architectures: [numbl_wasm]
+    release_number: 1
+    build_script: tensorscriptpp_src/packages/mip/tensorscriptpp/releases/0.1.0/numbl/build_wasm.sh
+    build_env:
+      TENSORSCRIPTPP_SRC: tensorscriptpp_src

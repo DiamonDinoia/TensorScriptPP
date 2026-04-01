@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: cmake --preset native-release
+      - run: cmake --build --preset build-native-release
+      - run: ctest --test-dir build/native-release --output-on-failure
+
+  asan-ubsan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: cmake --preset asan-ubsan
+      - run: cmake --build --preset build-asan-ubsan
+      - run: ctest --test-dir build/asan-ubsan --output-on-failure
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: python3 -m pip install --user gcovr
+      - run: cmake --preset coverage
+      - run: cmake --build --preset build-coverage
+      - run: cmake --build build/coverage --target coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            build/coverage/coverage.txt
+            build/coverage/coverage.html
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+      - uses: lukka/get-cmake@latest
+      - run: emcmake cmake --preset wasm-release -DTENSORSCRIPTPP_BUILD_TESTS=OFF -DTENSORSCRIPTPP_BUILD_BENCH=OFF
+      - run: cmake --build --preset build-wasm-release
+
+  package-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f packages/mip/tensorscriptpp/releases/0.1.0/prepare.yaml
+      - run: test -f packages/mip/tensorscriptpp/releases/0.1.0/numbl/build_wasm.sh

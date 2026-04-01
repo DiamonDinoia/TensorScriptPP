@@ -1,0 +1,6 @@
+/.cache/
+/build/
+/dist/
+/ts/node_modules/
+/ts/dist/
+/.DS_Store
